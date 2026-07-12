@@ -15,8 +15,8 @@ const Button: React.FC<ButtonProps> = ({
   const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none disabled:active:scale-100 disabled:hover:shadow-none active:scale-[0.98] tracking-wide transform hover:-translate-y-0.5';
 
   const variantStyles = {
-    primary: 'bg-brand-primary hover:bg-brand-primary-hover text-white shadow-lg shadow-brand-primary/20 hover:shadow-brand-primary/35 border border-brand-primary/10 focus:ring-brand-primary focus:ring-offset-brand-surface',
-    secondary: 'bg-brand-surface/60 hover:bg-brand-surface border border-brand-border text-brand-text-light hover:text-white hover:border-brand-primary/30 focus:ring-brand-border focus:ring-offset-brand-surface',
+    primary: 'bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-primary bg-[length:200%_auto] hover:bg-right text-brand-bg font-bold shadow-lg shadow-brand-primary/25 hover:shadow-brand-primary/45 border border-brand-primary/20 focus:ring-brand-primary focus:ring-offset-brand-surface',
+    secondary: 'bg-brand-surface/60 hover:bg-brand-surface border border-brand-border text-brand-text-light hover:text-white hover:border-brand-primary/40 focus:ring-brand-border focus:ring-offset-brand-surface',
   };
 
   const sizeStyles = {

@@ -7,28 +7,32 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            'brand-bg': '#080710',
-            'brand-bg-start': '#0f0e1e',
-            'brand-surface': '#131224',
-            'brand-border': '#23223D',
-            'brand-primary': '#6366F1',
-            'brand-primary-hover': '#4F46E5',
-            'brand-secondary': '#8B5CF6',
-            'brand-text-light': '#F3F4F6',
-            'brand-text-dark': '#8F94B5',
+            'brand-bg': '#030206',
+            'brand-bg-start': '#080612',
+            'brand-surface': '#0D0B1C',
+            'brand-border': '#201A39',
+            'brand-primary': '#00F2FE',
+            'brand-primary-hover': '#00D6E2',
+            'brand-secondary': '#9B51E0',
+            'brand-accent': '#FF2A54',
+            'brand-text-light': '#F5F3FF',
+            'brand-text-dark': '#847FA6',
           },
           boxShadow: {
-            'glow': '0 0 20px -2px rgba(99, 102, 241, 0.15)',
-            'card-glow': '0 10px 30px -10px rgba(0, 0, 0, 0.7)',
+            'glow': '0 0 20px -2px rgba(0, 242, 254, 0.25)',
+            'card-glow': '0 12px 40px -15px rgba(0, 0, 0, 0.95)',
+            'secondary-glow': '0 0 15px rgba(155, 81, 224, 0.2)',
           }
         }
       }
@@ -38,6 +42,7 @@
       body {
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
+          font-family: 'Plus Jakarta Sans', sans-serif;
       }
       /* Custom scrollbar for a more modern look */
       ::-webkit-scrollbar {
@@ -45,20 +50,20 @@
         height: 8px;
       }
       ::-webkit-scrollbar-track {
-        background: #080710;
+        background: #030206;
       }
       ::-webkit-scrollbar-thumb {
-        background-color: #23223D;
+        background-color: #201A39;
         border-radius: 10px;
-        border: 2px solid #080710;
+        border: 2px solid #030206;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background-color: #6366F1;
+        background-color: #00F2FE;
       }
     </style>
 <link rel="stylesheet" href="/index.css">
 </head>
-<body class="bg-brand-bg">
+<body class="bg-brand-bg text-brand-text-light selection:bg-brand-primary/30 selection:text-white">
     <div id="root"></div>
     <script type="importmap">
     {

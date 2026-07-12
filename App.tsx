@@ -201,37 +201,43 @@ const App: React.FC = () => {
         return (
             <button
                 onClick={onClick}
-                className={`relative py-4 text-[10px] sm:text-xs font-bold uppercase tracking-wider font-mono flex items-center justify-center space-x-1.5 transition-all duration-300 w-1/3 ${
+                className={`relative py-4 text-[10px] sm:text-xs font-bold uppercase tracking-widest font-mono flex items-center justify-center space-x-1.5 transition-all duration-300 w-1/3 ${
                     isActive
-                    ? 'text-white'
-                    : 'text-brand-text-dark hover:text-white'
+                    ? 'text-brand-primary bg-brand-surface/45'
+                    : 'text-brand-text-dark hover:text-brand-primary hover:bg-brand-surface/10'
                 }`}
             >
                 {icon}
                 <span>{children}</span>
                 {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-primary to-brand-secondary shadow-[0_1px_8px_rgba(99,102,241,0.5)]"></span>
+                    <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent shadow-[0_0_12px_#00F2FE]"></span>
                 )}
             </button>
         );
     };
 
     return (
-        <div className="bg-gradient-to-b from-brand-bg-start to-brand-bg min-h-screen font-sans text-brand-text-light flex flex-col">
-            <header className="flex items-center justify-between px-6 py-4 border-b border-brand-border/60 flex-shrink-0 bg-brand-surface/75 backdrop-blur-md shadow-lg">
-                <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-secondary flex items-center justify-center shadow-glow">
-                        <Sparkles className="w-5 h-5 text-white" />
+        <div className="bg-gradient-to-b from-brand-bg-start via-brand-bg to-brand-bg min-h-screen font-sans text-brand-text-light flex flex-col selection:bg-brand-primary/20">
+            <header className="flex items-center justify-between px-6 py-4 border-b border-brand-border/60 flex-shrink-0 bg-brand-surface/60 backdrop-blur-xl shadow-lg relative overflow-hidden">
+                {/* Background ambient light */}
+                <div className="absolute top-0 left-1/4 w-80 h-10 bg-brand-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div className="absolute top-0 right-1/4 w-80 h-10 bg-brand-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div className="flex items-center space-x-3 relative z-10">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary via-brand-secondary to-brand-accent flex items-center justify-center shadow-glow">
+                        <Sparkles className="w-5 h-5 text-brand-bg" />
                     </div>
                     <div>
-                        <h1 className="text-xl font-black text-white tracking-wider bg-clip-text bg-gradient-to-r from-white to-brand-text-dark">Collabor8 AI</h1>
-                        <p className="text-[10px] font-mono text-brand-text-dark uppercase tracking-widest mt-0.5">Generative Mind Gym</p>
+                        <h1 className="text-xl font-bold text-white font-display tracking-wide flex items-center">
+                            COLLABOR<span className="text-brand-primary">8</span> <span className="text-[10px] ml-2 px-1.5 py-0.5 rounded bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-mono font-bold tracking-normal">AI</span>
+                        </h1>
+                        <p className="text-[9px] font-mono text-brand-text-dark uppercase tracking-widest mt-0.5 animate-pulse">Automated Cognitive Arena</p>
                     </div>
                 </div>
-                <div className="flex items-center space-x-3">
-                    <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-brand-surface border border-brand-border text-brand-text-light">
-                        <span className={`w-1.5 h-1.5 mr-1.5 rounded-full ${userApiKey ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500 animate-pulse'}`}></span>
-                        {userApiKey ? `Engine: ${selectedModel}` : 'Engine: Free Default'}
+                <div className="flex items-center space-x-3 relative z-10">
+                    <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-lg text-[11px] font-mono font-semibold bg-brand-surface/90 border border-brand-border text-brand-text-light shadow-secondary-glow">
+                        <span className={`w-1.5 h-1.5 mr-2 rounded-full ${userApiKey ? 'bg-brand-primary shadow-[0_0_8px_#00F2FE]' : 'bg-brand-accent shadow-[0_0_8px_#FF2A54]'}`}></span>
+                        {userApiKey ? `Brain: Custom (${selectedModel})` : 'Brain: Free Default'}
                     </span>
                 </div>
             </header>

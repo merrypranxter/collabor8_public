@@ -19,11 +19,14 @@ const Modal: React.FC<ModalProps> = ({ children, title, onClose }) => {
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
-        className="bg-brand-surface/90 backdrop-blur-xl border border-brand-border rounded-2xl shadow-2xl w-full max-w-2xl p-6 md:p-8 relative my-8"
+        className="bg-brand-surface/90 backdrop-blur-2xl border border-brand-border rounded-2xl shadow-card-glow w-full max-w-2xl p-6 md:p-8 relative my-8 overflow-hidden"
         onClick={e => e.stopPropagation()}
       >
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-white bg-clip-text bg-gradient-to-r from-white to-brand-text-dark">{title}</h2>
+        {/* Dynamic header neon indicator strip */}
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent shadow-[0_0_10px_rgba(0,242,254,0.4)]"></div>
+
+        <div className="flex justify-between items-center mb-6 pt-2">
+          <h2 className="text-xl md:text-2xl font-bold font-display tracking-wide text-white">{title}</h2>
           <button 
             onClick={onClose} 
             className="text-brand-text-dark hover:text-white p-1.5 rounded-full hover:bg-white/5 transition-all duration-200"

@@ -168,7 +168,7 @@ const ConversationPanel: React.FC<ConversationPanelProps> = ({
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
             <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400 font-mono">Live Simulation</span>
           </div>
-          <h3 className="text-base sm:text-lg font-black text-white truncate" title={session.topic}>{session.topic}</h3>
+          <h3 className="text-base sm:text-lg font-bold font-display text-white truncate" title={session.topic}>{session.topic}</h3>
           <p className="text-xs text-brand-text-dark line-clamp-1">{session.instructions}</p>
         </div>
         <div className="flex items-center space-x-2.5 flex-shrink-0">
